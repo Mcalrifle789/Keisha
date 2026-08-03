@@ -11,9 +11,18 @@
     "build:server": "tsc -p tsconfig.json",
     "build:web": "tsc -p tsconfig.web.json",
     "watch": "tsc -w -p tsconfig.json",
+    "prepare": "npm run build",
     "start": "node bin/keisha.js start",
     "setup": "node bin/keisha.js setup"
   },
+  "files": [
+    "bin/",
+    "dist/",
+    "src/",
+    "web/",
+    "tsconfig.json",
+    "tsconfig.web.json"
+  ],
   "engines": {
     "node": ">=18"
   },

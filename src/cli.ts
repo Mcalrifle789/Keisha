@@ -65,23 +65,17 @@ async function run(): Promise<void> {
     return;
   }
 
-  if (!cmd || cmd === 'start') {
-    banner();
-    const cfg = loadConfig();
-    const configured = isConfigured(cfg);
-    const { url } = await startGateway({ port, open: true, page: configured ? 'index' : 'setup' });
-    if (!configured) {
-      console.log(`  ${D}First run — opening setup at${R} ${url}`);
-    } else {
-      console.log(`  ${D}Keisha is live at${R} ${url}`);
-    }
-    console.log(`  ${D}Press Ctrl+C to stop.${R}\n`);
-    return;
+  // Default action (bare `keisha`, `keisha start`, or `keisha --port=…`): start the app.
+  banner();
+  const cfg = loadConfig();
+  const configured = isConfigured(cfg);
+  const { url } = await startGateway({ port, open: true, page: configured ? 'index' : 'setup' });
+  if (!configured) {
+    console.log(`  ${D}First run — opening setup at${R} ${url}`);
+  } else {
+    console.log(`  ${D}Keisha is live at${R} ${url}`);
   }
-
-  console.log(`  Unknown command: ${cmd}`);
-  usage();
-  process.exitCode = 1;
+  console.log(`  ${D}Press Ctrl+C to stop.${R}\n`);
 }
 
 run().catch((err) => {
