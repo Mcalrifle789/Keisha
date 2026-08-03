@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Keisha — Terminal</title>
+  <link rel="stylesheet" href="/css/keisha.css" />
+</head>
+<body>
+  <canvas id="starfield"></canvas>
+
+  <div class="app">
+    <!-- window chrome -->
+    <div class="titlebar">
+      <span class="k-badge">K</span>
+      <span class="title">Keisha — Terminal</span>
+      <button id="focus-toggle" class="chip" title="Hide the side boxes to reveal the full chat">⊟ Hide boxes</button>
+      <div class="win-controls"><span>—</span><span>▢</span><span>✕</span></div>
+    </div>
+
+    <div class="grid" id="grid">
+      <!-- LEFT -->
+      <div class="col scroll side box">
+        <div class="panel brand">
+          <div class="wordmark">Keisha</div>
+          <div class="tagline">Turn your ideas into projects</div>
+          <div class="cli-line"><b>Keisha</b> CLI v<span id="ver">1.0.0</span> · <span class="ok">Connected</span> · Theme: <b id="theme-name">Galaxy</b></div>
+        </div>
+
+        <div class="panel" style="flex:1;">
+          <div class="panel-title"><span class="dot">◈</span> Connected Integrations <span class="x">×</span></div>
+          <div id="integrations"></div>
+          <div class="more" id="more-services">+ 6 more services</div>
+        </div>
+      </div>
+
+      <!-- CENTER -->
+      <div class="col">
+        <div class="panel copilot box">
+          <h2>Keisha — Your AI Co-Pilot in the Terminal ✨</h2>
+          <div class="sub">Automate. Design. Build. Create.<br />Connect your favorite tools and turn ideas into real projects.</div>
+          <div class="meta">
+            <div>Status: <span class="on">● Online</span> &nbsp; | &nbsp; Mode: <b id="mode">Interactive</b></div>
+            <div>Session: <b id="session">—</b></div>
+            <div>User: <b id="user">keisha@workspace.local</b></div>
+          </div>
+        </div>
+
+        <div class="panel box" style="flex:1; display:flex; flex-direction:column; min-height:0;">
+          <div class="panel-title"><span class="dot">✦</span> Available Commands (<span id="cmd-count">48</span>) <span class="x" style="color:var(--muted)">Type 'help &lt;command&gt;' for details</span></div>
+          <div class="cmd-cats" id="cmd-cats"></div>
+          <div class="cmd-total">Total: <span id="cmd-total">48</span> commands</div>
+        </div>
+
+        <div class="panel chat-panel" style="display:flex; flex-direction:column; min-height:160px;">
+          <div class="panel-title chat-head"><span class="dot">💬</span> Chat</div>
+          <div id="chat" class="chat"></div>
+        </div>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="col scroll side box">
+        <div class="panel">
+          <div class="panel-title"><span class="dot">▦</span> Background <span class="x">×</span></div>
+          <div class="themes" id="themes"></div>
+          <div class="control-row"><label>Opacity</label><input id="opacity" type="range" min="0" max="100" value="70" /><span id="opacity-val">70%</span></div>
+          <div class="control-row"><label>Animation</label>
+            <select id="animation">
+              <option value="stars">Stars</option>
+              <option value="drift">Drift</option>
+              <option value="off">Off</option>
+            </select>
+          </div>
+          <div class="control-row"><label>Particles</label><div id="particles" class="toggle on"><div class="knob"></div></div></div>
+          <div class="control-row"><label>Accent</label><div class="accent-row" id="accents"></div></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title"><span class="dot">◷</span> Recent Activity <span class="x">×</span></div>
+          <div class="activity" id="activity"></div>
+          <div class="viewall">View all history →</div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title"><span class="dot">▣</span> Quick Actions</div>
+          <div class="quick" id="quick"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- status bar -->
+    <div class="statusbar">
+      <div class="seg">⌨ <b id="sb-user">keisha@workspace</b></div>
+      <div class="seg green">◉ connected</div>
+      <div class="seg">⑂ Branch: <b>main</b></div>
+      <div class="seg">Mode: <b id="sb-mode">interactive</b></div>
+      <div class="seg">⚡ <b id="sb-skills">48</b> skills loaded</div>
+      <div class="spacer"></div>
+      <div class="seg" id="clock">12:55 PM</div>
+    </div>
+
+    <!-- prompt -->
+    <div style="position:relative;">
+      <div class="slash" id="slash"></div>
+      <div class="prompt">
+        <span class="k">K</span>
+        <span class="label">keisha&gt;</span>
+        <input id="input" type="text" autocomplete="off" spellcheck="false"
+               placeholder="Type your message, or / for commands…" />
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/js/starfield.js"></script>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

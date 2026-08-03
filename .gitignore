@@ -1,0 +1,9 @@
+node_modules/
+dist/
+web/js/
+*.log
+.DS_Store
+# Local user config lives in ~/.keisha, never in the repo
+
+# test/screenshot artifacts
+scripts/*.png

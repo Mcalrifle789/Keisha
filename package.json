@@ -1,0 +1,26 @@
+{
+  "name": "keisha",
+  "version": "1.0.0",
+  "description": "Keisha - a local-first, website-based personal AI agent. Turn your ideas into projects.",
+  "type": "module",
+  "bin": {
+    "keisha": "bin/keisha.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tsc -p tsconfig.web.json",
+    "build:server": "tsc -p tsconfig.json",
+    "build:web": "tsc -p tsconfig.web.json",
+    "watch": "tsc -w -p tsconfig.json",
+    "start": "node bin/keisha.js start",
+    "setup": "node bin/keisha.js setup"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.5.0"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}

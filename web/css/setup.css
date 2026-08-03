@@ -1,0 +1,54 @@
+/* Setup flow styling — shares the galaxy theme tokens from keisha.css. */
+.setup-wrap {
+  position: relative; z-index: 1;
+  max-width: 760px; margin: 0 auto; padding: 32px 20px 60px;
+}
+.setup-head { text-align: center; margin-bottom: 24px; }
+.setup-head .wordmark {
+  font-family: var(--font-script); font-size: 84px; line-height: 0.9; padding: 6px 0;
+  background: linear-gradient(90deg, var(--gold), var(--accent) 45%, var(--glow));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 16px rgba(192, 38, 211, 0.5));
+}
+.setup-head .tagline { font-family: var(--font-serif); font-style: italic; color: var(--gold); margin-top: 2px; font-size: 16px; }
+.setup-head .sub { color: var(--muted); margin-top: 8px; }
+
+.step { margin-bottom: 16px; }
+.step h3 { color: var(--accent); font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; margin: 0 0 10px; }
+.step .hint { color: var(--muted); font-size: 12px; margin: -4px 0 10px; }
+
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+.field label { color: var(--muted); font-size: 12px; }
+input[type="text"], input[type="password"] {
+  background: var(--bg-2); border: 1px solid var(--panel-line); border-radius: 8px;
+  padding: 9px 11px; color: var(--text); font-family: var(--font-mono); font-size: 13px; outline: none;
+}
+input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(192,38,211,0.25); }
+
+.provider-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.provider {
+  border: 1px solid var(--panel-line); border-radius: 10px; padding: 10px; background: rgba(124,58,237,0.06);
+}
+.provider .top { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.provider .top input { accent-color: var(--accent); }
+.provider .top .name { color: var(--text); }
+.provider .key { margin-top: 8px; display: none; }
+.provider.on .key { display: block; }
+.provider.on { border-color: var(--accent); }
+
+.search-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.search-opt { display: flex; align-items: center; gap: 8px; padding: 9px 11px;
+  border: 1px solid var(--panel-line); border-radius: 8px; cursor: pointer; color: var(--text); }
+.search-opt input { accent-color: var(--accent); }
+.search-opt.on { border-color: var(--accent); background: rgba(192,38,211,0.12); }
+
+.row-between { display: flex; align-items: center; justify-content: space-between; }
+
+.actions { margin-top: 22px; display: flex; gap: 12px; justify-content: center; }
+.btn {
+  padding: 11px 22px; border-radius: 10px; border: 1px solid var(--accent);
+  background: linear-gradient(135deg, var(--glow), var(--accent)); color: #fff;
+  font-family: var(--font-mono); font-size: 14px; cursor: pointer;
+}
+.btn.ghost { background: transparent; color: var(--text); border-color: var(--panel-line); }
+.msg-line { text-align: center; margin-top: 12px; color: var(--green); min-height: 18px; }

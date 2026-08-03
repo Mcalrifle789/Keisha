@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Keisha — Setup</title>
+  <link rel="stylesheet" href="/css/keisha.css" />
+  <link rel="stylesheet" href="/css/setup.css" />
+</head>
+<body>
+  <canvas id="starfield"></canvas>
+
+  <div class="setup-wrap">
+    <div class="setup-head">
+      <div class="wordmark">Keisha</div>
+      <div class="tagline">Turn your ideas into projects</div>
+      <div class="sub">Let's get you set up. This runs locally — your keys stay on this machine.</div>
+    </div>
+
+    <!-- autocomplete off so the browser won't offer to remember the password -->
+    <form id="setup-form" autocomplete="off">
+      <div class="panel step">
+        <h3>Account</h3>
+        <div class="hint">Create a username and password for this Keisha instance.</div>
+        <div class="field">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" autocomplete="off" required />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="new-password" required />
+        </div>
+      </div>
+
+      <div class="panel step">
+        <h3>AI Model Providers</h3>
+        <div class="hint">Select one or more providers and paste your personal API key for each.</div>
+        <div class="provider-grid" id="providers"></div>
+      </div>
+
+      <div class="panel step">
+        <h3>Search Provider</h3>
+        <div class="hint">Choose exactly one search provider.</div>
+        <div class="search-grid" id="search"></div>
+      </div>
+
+      <div class="panel step">
+        <div class="row-between">
+          <div>
+            <h3 style="margin:0;">Themes</h3>
+            <div class="hint" style="margin:6px 0 0;">Unlock 10 themes that restyle the whole GUI.</div>
+          </div>
+          <div id="themes-toggle" class="toggle on"><div class="knob"></div></div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn ghost" id="skip">Skip for now</button>
+        <button type="submit" class="btn" id="save">Save &amp; launch Keisha</button>
+      </div>
+      <div class="msg-line" id="msg"></div>
+    </form>
+  </div>
+
+  <script type="module" src="/js/starfield.js"></script>
+  <script type="module" src="/js/setup.js"></script>
+</body>
+</html>
