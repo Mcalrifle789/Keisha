@@ -230,6 +230,25 @@ body {
 .slash .item .cmd { color: var(--accent); width: 160px; }
 .slash .item .desc { color: var(--muted); flex: 1; }
 
+/* command dropdown menu */
+.cmd-menu {
+  position: fixed; z-index: 60; width: 300px; max-height: 320px; overflow: auto;
+  border: 1px solid var(--panel-line); border-radius: 12px;
+  background: rgba(14, 10, 22, 0.98); backdrop-filter: blur(14px);
+  box-shadow: 0 16px 44px rgba(0,0,0,.6);
+}
+.cmd-menu .cm-head {
+  padding: 10px 13px; border-bottom: 1px solid var(--panel-line);
+  display: flex; flex-direction: column; gap: 3px;
+}
+.cmd-menu .cm-cmd { color: var(--accent); font-weight: 700; }
+.cmd-menu .cm-desc { color: var(--muted); font-size: 11px; line-height: 1.4; }
+.cmd-menu .cm-list { padding: 6px; }
+.cmd-menu .cm-item {
+  padding: 8px 10px; border-radius: 8px; cursor: pointer; color: var(--text); font-size: 12.5px;
+}
+.cmd-menu .cm-item:hover { background: rgba(192,38,211,.18); }
+
 /* focus mode */
 .grid.focus { grid-template-columns: 1fr; }
 .grid.focus .box { display: none !important; }
