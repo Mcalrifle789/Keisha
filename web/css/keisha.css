@@ -18,7 +18,7 @@
 }
 
 * { box-sizing: border-box; }
-html, body { height: 100%; margin: 0; }
+html, body { min-height: 100%; margin: 0; }
 
 body {
   background: radial-gradient(1100px 720px at 18% 6%, rgba(124,58,237,.32), transparent 58%),
@@ -29,13 +29,14 @@ body {
   color: var(--text);
   font-family: var(--font-ui);
   font-size: 13px;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 #starfield { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
 
 .app {
-  position: relative; z-index: 1; height: 100vh;
+  position: relative; z-index: 1; min-height: 100vh;
   display: flex; flex-direction: column; padding: 10px; gap: 10px;
 }
 
@@ -64,9 +65,9 @@ body {
 .chip:hover { border-color: var(--accent); background: rgba(192,38,211,.18); box-shadow: 0 0 14px rgba(192,38,211,.3); }
 
 /* ---- layout ---- */
-.grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 288px 1fr 344px; gap: 10px; }
-.col { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
-.col.scroll { overflow: auto; }
+.grid { flex: 1; display: grid; grid-template-columns: 288px 1fr 344px; gap: 10px; align-items: start; }
+.col { display: flex; flex-direction: column; gap: 10px; }
+.col.scroll { overflow: visible; }
 
 .panel {
   border: 1px solid var(--panel-line); border-radius: 16px;
@@ -87,10 +88,10 @@ body {
 /* ---- brand (real logo) ---- */
 .brand { padding: 12px 14px 14px; }
 .brand-logo {
-  display: block; width: 100%; height: auto; margin: -4px 0 4px;
-  -webkit-mask-image: radial-gradient(120% 128% at 50% 46%, #000 56%, transparent 85%);
-  mask-image: radial-gradient(120% 128% at 50% 46%, #000 56%, transparent 85%);
-  filter: drop-shadow(0 8px 28px rgba(124,58,237,.42));
+  display: block; width: 100%; height: auto; margin: 0 0 6px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.09);
+  box-shadow: 0 10px 28px rgba(0,0,0,.55), 0 0 24px rgba(124,58,237,.30);
   pointer-events: none; user-select: none;
 }
 .brand .cli-line { margin-top: 4px; color: var(--muted); font-size: 11px; text-align: center; }
@@ -232,7 +233,7 @@ body {
 /* focus mode */
 .grid.focus { grid-template-columns: 1fr; }
 .grid.focus .box { display: none !important; }
-.grid.focus .chat-panel { flex: 1; }
+.grid.focus .chat-panel { flex: 1; min-height: 72vh; }
 .chat-head { margin-bottom: 10px; }
 
 /* scrollbars */
