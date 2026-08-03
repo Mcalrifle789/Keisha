@@ -107,7 +107,11 @@ async function serveStatic(req: IncomingMessage, res: ServerResponse): Promise<v
   }
   try {
     const buf = await readFile(filePath);
-    res.writeHead(200, { 'Content-Type': MIME[extname(filePath)] ?? 'application/octet-stream' });
+    const ext = extname(filePath);
+    const headers: Record<string, string> = { 'Content-Type': MIME[ext] ?? 'application/octet-stream' };
+    // Never cache HTML so edits always show on a plain refresh (avoids stale pages).
+    if (ext === '.html') headers['Cache-Control'] = 'no-store, must-revalidate';
+    res.writeHead(200, headers);
     res.end(buf);
   } catch {
     res.writeHead(500).end('Server error');
