@@ -39,23 +39,54 @@ export const SEARCH_PROVIDERS: ProviderMeta[] = [
 export interface Theme {
   id: string;
   label: string;
-  bg: string;      // base background
+  bg: string;      // deep base tone used for panels/derived surfaces
   accent: string;  // neon accent
   glow: string;    // secondary glow
+  wall: string;    // full-page wallpaper (layered CSS gradient)
 }
 
-// 10 selectable themes (mock-up shows 8; spec asks for 10).
+// 10 selectable themes — deep, dark, each with a distinct wallpaper.
 export const THEMES: Theme[] = [
-  { id: 'galaxy', label: 'Galaxy', bg: '#120a24', accent: '#c026d3', glow: '#7c3aed' },
-  { id: 'aurora', label: 'Aurora', bg: '#0a1626', accent: '#22d3ee', glow: '#34d399' },
-  { id: 'matrix', label: 'Matrix', bg: '#04120a', accent: '#22c55e', glow: '#16a34a' },
-  { id: 'neon-grid', label: 'Neon Grid', bg: '#1a0a1e', accent: '#ec4899', glow: '#8b5cf6' },
-  { id: 'sunset', label: 'Sunset', bg: '#1e0f12', accent: '#f97316', glow: '#f43f5e' },
-  { id: 'minimal-dark', label: 'Minimal Dark', bg: '#0b0b0f', accent: '#a1a1aa', glow: '#52525b' },
-  { id: 'cyberpunk', label: 'Cyberpunk', bg: '#160826', accent: '#f0abfc', glow: '#22d3ee' },
-  { id: 'ocean', label: 'Ocean', bg: '#07172a', accent: '#38bdf8', glow: '#2dd4bf' },
-  { id: 'ember', label: 'Ember', bg: '#1a0d08', accent: '#fb923c', glow: '#ef4444' },
-  { id: 'lavender', label: 'Lavender', bg: '#140f24', accent: '#a78bfa', glow: '#f0abfc' },
+  {
+    id: 'galaxy', label: 'Galaxy', bg: '#07050f', accent: '#c026d3', glow: '#7c3aed',
+    wall: 'radial-gradient(1100px 720px at 18% 6%, rgba(124,58,237,.32), transparent 58%), radial-gradient(920px 640px at 88% 14%, rgba(192,38,211,.26), transparent 55%), radial-gradient(1300px 960px at 50% 132%, rgba(76,29,149,.42), transparent 62%), #05040c',
+  },
+  {
+    id: 'aurora', label: 'Aurora', bg: '#04080d', accent: '#22d3ee', glow: '#34d399',
+    wall: 'radial-gradient(1000px 700px at 14% 10%, rgba(16,185,129,.24), transparent 56%), radial-gradient(1000px 700px at 86% 8%, rgba(34,211,238,.24), transparent 55%), radial-gradient(1300px 960px at 50% 134%, rgba(6,78,59,.40), transparent 62%), #03070c',
+  },
+  {
+    id: 'matrix', label: 'Matrix', bg: '#020805', accent: '#22c55e', glow: '#16a34a',
+    wall: 'radial-gradient(940px 720px at 50% -12%, rgba(34,197,94,.20), transparent 56%), radial-gradient(1300px 960px at 50% 134%, rgba(5,46,22,.60), transparent 62%), #010603',
+  },
+  {
+    id: 'neon-grid', label: 'Neon Grid', bg: '#0a0512', accent: '#ec4899', glow: '#8b5cf6',
+    wall: 'radial-gradient(1000px 700px at 20% 8%, rgba(236,72,153,.24), transparent 55%), radial-gradient(1000px 700px at 82% 18%, rgba(139,92,246,.26), transparent 55%), radial-gradient(1300px 960px at 50% 134%, rgba(46,16,101,.42), transparent 62%), #090410',
+  },
+  {
+    id: 'sunset', label: 'Sunset', bg: '#0e0507', accent: '#fb923c', glow: '#f43f5e',
+    wall: 'radial-gradient(1000px 700px at 18% 8%, rgba(249,115,22,.26), transparent 55%), radial-gradient(1000px 700px at 86% 16%, rgba(244,63,94,.24), transparent 55%), radial-gradient(1300px 960px at 50% 134%, rgba(76,5,25,.46), transparent 62%), #0c0406',
+  },
+  {
+    id: 'minimal-dark', label: 'Minimal Dark', bg: '#070709', accent: '#94a3b8', glow: '#475569',
+    wall: 'radial-gradient(1200px 800px at 30% -4%, rgba(148,163,184,.10), transparent 55%), radial-gradient(1300px 960px at 50% 134%, rgba(18,18,24,.65), transparent 62%), #060608',
+  },
+  {
+    id: 'cyberpunk', label: 'Cyberpunk', bg: '#09040f', accent: '#f0abfc', glow: '#22d3ee',
+    wall: 'radial-gradient(1000px 700px at 16% 8%, rgba(240,171,252,.24), transparent 55%), radial-gradient(1000px 700px at 86% 14%, rgba(34,211,238,.26), transparent 55%), radial-gradient(1300px 960px at 50% 134%, rgba(46,16,101,.44), transparent 62%), #08030f',
+  },
+  {
+    id: 'ocean', label: 'Ocean', bg: '#040b17', accent: '#38bdf8', glow: '#2dd4bf',
+    wall: 'radial-gradient(1000px 700px at 18% 10%, rgba(56,189,248,.24), transparent 55%), radial-gradient(1000px 700px at 85% 14%, rgba(45,212,191,.22), transparent 55%), radial-gradient(1300px 960px at 50% 134%, rgba(8,47,73,.52), transparent 62%), #030a16',
+  },
+  {
+    id: 'ember', label: 'Ember', bg: '#0d0604', accent: '#fb923c', glow: '#ef4444',
+    wall: 'radial-gradient(940px 720px at 50% -10%, rgba(251,146,60,.22), transparent 55%), radial-gradient(1000px 700px at 20% 32%, rgba(239,68,68,.20), transparent 55%), radial-gradient(1300px 960px at 50% 134%, rgba(69,10,10,.52), transparent 62%), #0c0503',
+  },
+  {
+    id: 'lavender', label: 'Lavender', bg: '#090711', accent: '#a78bfa', glow: '#f0abfc',
+    wall: 'radial-gradient(1000px 700px at 20% 8%, rgba(167,139,250,.24), transparent 55%), radial-gradient(1000px 700px at 82% 16%, rgba(240,171,252,.22), transparent 55%), radial-gradient(1300px 960px at 50% 134%, rgba(49,46,129,.42), transparent 62%), #08060f',
+  },
 ];
 
 export const ACCENT_COLORS = ['#ec4899', '#a855f7', '#22d3ee', '#3b82f6', '#22c55e', '#eab308', '#f97316', '#c4b5fd'];

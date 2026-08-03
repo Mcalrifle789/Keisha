@@ -2,7 +2,7 @@
 // wires the Background/theme controls, and runs the chat + slash-command prompt.
 
 interface Skill { n: number; cmd: string; category: string; purpose: string; }
-interface Theme { id: string; label: string; bg: string; accent: string; glow: string; }
+interface Theme { id: string; label: string; bg: string; accent: string; glow: string; wall: string; }
 interface Catalog {
   modelProviders: { id: string; label: string }[];
   searchProviders: { id: string; label: string }[];
@@ -34,9 +34,10 @@ async function api<T>(path: string, init?: RequestInit): Promise<T> {
 function applyTheme(t: Theme, accent?: string): void {
   const root = document.documentElement.style;
   root.setProperty('--bg', t.bg);
-  root.setProperty('--bg-2', t.glow + '22');
   root.setProperty('--accent', accent ?? t.accent);
   root.setProperty('--glow', t.glow);
+  document.body.style.background = t.wall;
+  document.body.style.backgroundAttachment = 'fixed';
   $('theme-name').textContent = t.label;
 }
 
@@ -88,14 +89,16 @@ function renderThemes(): void {
   for (const t of catalog.themes) {
     const el = document.createElement('div');
     el.className = 'theme-swatch' + (t.id === state.theme ? ' active' : '');
-    el.style.background = `linear-gradient(135deg, ${t.bg}, ${t.glow} 60%, ${t.accent})`;
+    el.style.background = t.wall;
     el.textContent = t.label;
     el.addEventListener('click', async () => {
       state.theme = t.id;
-      applyTheme(t, state.accent);
+      state.accent = t.accent; // adopt the theme's accent so the whole UI recolors cohesively
+      applyTheme(t);
       host.querySelectorAll('.theme-swatch').forEach((s) => s.classList.remove('active'));
       el.classList.add('active');
-      await api('/api/prefs', { method: 'POST', body: JSON.stringify({ theme: t.id }) });
+      renderAccents();
+      await api('/api/prefs', { method: 'POST', body: JSON.stringify({ theme: t.id, accent: t.accent }) });
     });
     host.appendChild(el);
   }

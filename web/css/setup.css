@@ -32,8 +32,8 @@
 .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
 .field label { color: var(--muted); font-size: 12px; }
 input[type="text"], input[type="password"] {
-  background: var(--bg-2); border: 1px solid var(--panel-line); border-radius: 8px;
-  padding: 9px 11px; color: var(--text); font-family: var(--font-mono); font-size: 13px; outline: none;
+  background: rgba(255,255,255,0.05); border: 1px solid var(--panel-line); border-radius: 8px;
+  padding: 9px 11px; color: var(--text); font-family: var(--font-ui); font-size: 13px; outline: none;
 }
 input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(192,38,211,0.25); }
 
@@ -60,7 +60,7 @@ input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(192,38,211
 .btn {
   padding: 11px 22px; border-radius: 10px; border: 1px solid var(--accent);
   background: linear-gradient(135deg, var(--glow), var(--accent)); color: #fff;
-  font-family: var(--font-mono); font-size: 14px; cursor: pointer;
+  font-family: var(--font-ui); font-size: 14px; cursor: pointer;
 }
 .btn.ghost { background: transparent; color: var(--text); border-color: var(--panel-line); }
 .msg-line { text-align: center; margin-top: 12px; color: var(--green); min-height: 18px; }
