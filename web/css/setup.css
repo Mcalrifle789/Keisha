@@ -4,6 +4,18 @@
   max-width: 760px; margin: 0 auto; padding: 32px 20px 60px;
 }
 .setup-head { text-align: center; margin-bottom: 24px; }
+.logo-hero {
+  display: block;
+  width: min(600px, 92%);
+  height: auto;
+  margin: -8px auto 2px;
+  /* Second, softer feather so the art dissolves into the page on every edge. */
+  -webkit-mask-image: radial-gradient(120% 135% at 50% 44%, #000 60%, transparent 86%);
+  mask-image: radial-gradient(120% 135% at 50% 44%, #000 60%, transparent 86%);
+  filter: drop-shadow(0 12px 46px rgba(124, 58, 237, 0.45));
+  pointer-events: none;
+  user-select: none;
+}
 .setup-head .wordmark {
   font-family: var(--font-script); font-size: 84px; line-height: 0.9; padding: 6px 0;
   background: linear-gradient(90deg, var(--gold), var(--accent) 45%, var(--glow));
